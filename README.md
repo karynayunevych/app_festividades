@@ -1,27 +1,73 @@
-# app_festividades / APLICACIÓN MULTIPLATAFORMA PARA CONSULTAR Y ORGANIZAR FESTIVIDADES
+# 🎉 Festividades
 
-Es na aplicación donde el usuario pueda consultar las festividades de distintos países, añadirlos a favortios y/o calendairo.
+**App multiplataforma para consultar, guardar y organizar las festividades de distintos países.**
+Proyecto final del CFGS de Desarrollo de Aplicaciones Multiplataforma (DAM) · CIFP Juan de Herrera, Valladolid · 2025.
 
-## Justificación
+![Pantallas de la app: bienvenida, inicio de sesión y lista de países](capturas.jpg)
 
-- La movilidad internacional crece y conocer las festividades locales facilita la integración.
-- Los emigrantes suelen desconocer las fechas y tradiciones nacionales del nuevo país. 
-- Falta una app sencilla que consulte, guarde y organice festividades internacionales. 
-- Nuestra solución: app móvil Flutter/Dart con Firebase, para consultar, marcar favoritos y crear calendarios personalizados.  
-- Beneficiarios: viajeros, expatriados y personas con vínculos interculturales.
+▶️ [Ver vídeo de la app](https://drive.google.com/file/d/144cV3cduDdhbd3hLNRtqk94vVRAJVSnH/view?usp=share_link) · 📄 [Memoria del proyecto](https://github.com/user-attachments/files/20409751/2DAM_PROY_Yunevych_Karyna.pdf) · 📊 [Presentación](https://github.com/user-attachments/files/20409753/2DAM-PRES_.Yunevych_Karyna.pdf)
 
-## Objetivo general
+---
 
-Desarrollar una aplicación móvil multiplataforma que permita consultar, seleccionar y organizar festividades de distintos países, facilitando el conocimiento cultural y promoviendo la integración.
+## ¿Por qué esta app?
 
-*Estaba usando la Metodología Ágil (Scrum)*
+La movilidad internacional no para de crecer, y conocer las festividades locales ayuda a integrarse en un país nuevo. Muchas personas que emigran o viajan no conocen las fechas ni las tradiciones del lugar al que llegan, y no existía una app sencilla para consultarlas, guardarlas y organizarlas.
 
-La docuemntación:
-[2DAM_PROY_Yunevych_Karyna.pdf](https://github.com/user-attachments/files/20409751/2DAM_PROY_Yunevych_Karyna.pdf)
+**Para quién:** viajeros, personas expatriadas y cualquiera con vínculos interculturales.
 
-La presentación: 
-[2DAM-PRES_ Yunevych_Karyna.pdf](https://github.com/user-attachments/files/20409753/2DAM-PRES_.Yunevych_Karyna.pdf)
+## Funcionalidades
 
-Video de aplicación: 
-https://drive.google.com/file/d/144cV3cduDdhbd3hLNRtqk94vVRAJVSnH/view?usp=share_link
+- 🌍 **Consulta de festividades** de distintos países, con su nombre y fecha.
+- ⭐ **Favoritos:** guarda las festividades que más te interesan.
+- 📅 **Calendario personal:** añade festividades a tu propio calendario y consúltalas por fecha.
+- 👤 **Cuentas de usuario:** registro e inicio de sesión con email; cada usuario tiene su propio espacio.
+- ✉️ **Verificación por email:** la cuenta no se activa hasta confirmar el correo.
+- ⚙️ **Gestión de la cuenta:** cerrar sesión y eliminar la cuenta.
 
+## Tecnologías
+
+| | |
+|---|---|
+| **App** | Flutter · Dart |
+| **Backend** | Firebase Authentication · Cloud Firestore |
+| **Calendario** | [table_calendar](https://pub.dev/packages/table_calendar) |
+| **Validación** | [email_validator](https://pub.dev/packages/email_validator) |
+| **Metodología** | Scrum |
+
+## Estructura
+
+```
+lib/
+├── main.dart
+├── pantallas_principales/   # bienvenida, inicio de sesión y registro
+└── menu/                    # países, festividades, favoritos, calendario y cuenta
+```
+
+Los datos se guardan en Firestore:
+
+- `countries/{país}/holidays` → festividades de cada país
+- `users/{uid}/favorites` → favoritos de cada usuario
+- `users/{uid}/calendar` → calendario personal de cada usuario
+
+## Cómo ejecutarla
+
+Necesitas [Flutter](https://docs.flutter.dev/get-started/install) (SDK 3.7 o superior).
+
+```bash
+git clone https://github.com/karynayunevych/app_festividades.git
+cd app_festividades
+flutter pub get
+flutter run
+```
+
+La app usa un proyecto de Firebase. Para conectarla a tu propio proyecto, configúralo con [FlutterFire CLI](https://firebase.google.com/docs/flutter/setup): `flutterfire configure`.
+
+---
+
+## 🇬🇧 In English
+
+**Festividades** is a cross-platform Flutter app to browse public holidays from different countries, save favourites and organise them in a personal calendar. It uses Firebase Authentication (with email verification) and Cloud Firestore. It was my final project for the Higher Vocational Diploma in Multiplatform App Development (DAM), built with Scrum.
+
+---
+
+👩‍💻 **Karyna Yunevych** · [Portfolio](https://karynayunevych.github.io) · [LinkedIn](https://www.linkedin.com/in/karynayunevych)
